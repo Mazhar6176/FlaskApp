@@ -1,0 +1,49 @@
+name: Build and deploy Flask app to Azure
+
+on:
+  # Run the CI validation and Azure deployment for every push to main.
+  push:
+    branches:
+      - main
+
+permissions:
+  # The workflow only needs to read the repository contents.
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the code that was pushed to the repository.
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      # Install the Python version used to validate the Flask application.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # Install Flask, Gunicorn, and any other project dependencies.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      # Compile the Python file and make a local HTTP request to the home page.
+      - name: Build and validate Flask app
+        run: |
+          python -m compileall -q app.py
+          python -c "from app import app; response = app.test_client().get('/'); assert response.status_code == 200, f'Unexpected HTTP status: {response.status_code}'; assert b'Welcome to My Student Web App' in response.data, 'Expected page content was not rendered'; print('Flask app validation passed')"
+
+      # Deploy only after validation succeeds. Configure the repository variable
+      # AZURE_WEBAPP_NAME and secret AZURE_WEBAPP_PUBLISH_PROFILE before pushing.
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: .

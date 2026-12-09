@@ -4,3 +4,19 @@ venv/
 __pycache__/
 *.pyc
 .env
+
+# Local Python and test tooling output
+*.log
+instance/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Operating system files
+.DS_Store
+Thumbs.db
