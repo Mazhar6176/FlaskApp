@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Web Application</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #f3f6fb;
+            color: #243247;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            width: min(100%, 560px);
+            padding: 48px 36px;
+            border-radius: 16px;
+            background: #ffffff;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(36, 50, 71, 0.1);
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            color: #1769aa;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+        }
+
+        p {
+            margin: 0 0 28px;
+            color: #526174;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            background: #1769aa;
+            color: #ffffff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: #10558c;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Welcome to My Student Web App</h1>
+        <h2 id="student">Hello, Your Name!</h2>
+        <p>
+            I am a student learning how to build and deploy a simple web
+            application with Python and Flask.
+        </p>
+        <a class="button" href="#student">Meet the Student</a>
+    </main>
+</body>
+</html>
