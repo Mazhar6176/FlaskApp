@@ -17,11 +17,11 @@ jobs:
     steps:
       # Check out the code that was pushed to the repository.
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Install the Python version used to validate the Flask application.
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
