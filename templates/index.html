@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Web Application</title>
+    <title>Our Student Web Application</title>
+
     <style>
         * {
             box-sizing: border-box;
@@ -39,9 +41,16 @@
         }
 
         p {
-            margin: 0 0 28px;
+            margin: 0 0 20px;
             color: #526174;
             line-height: 1.6;
+        }
+
+        .students {
+            margin: 24px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f3f6fb;
         }
 
         .button {
@@ -59,15 +68,33 @@
         }
     </style>
 </head>
+
 <body>
     <main>
-        <h1>Welcome to My Student Web App</h1>
-        <h2 id="student">Hello, Your Name!</h2>
+        <h1>Welcome to Our Student Web App</h1>
+
+        <h2 id="student">Meet Adil Saeed & Mazhar Khan</h2>
+
         <p>
-            I am a student learning how to build and deploy a simple web
-            application with Python and Flask.
+            We are Software Engineering students passionate about
+            technology, programming, and learning new skills.
         </p>
-        <a class="button" href="#student">Meet the Student</a>
+
+        <div class="students">
+            <h3>Adil Saeed</h3>
+            <p>Software Engineering Student</p>
+
+            <h3>Mazhar Khan</h3>
+            <p>Software Engineering Student interested in Python,
+            Artificial Intelligence, and Machine Learning.</p>
+        </div>
+
+        <p>
+            This project is part of our journey to learn Python,
+            Flask, web development, and cloud deployment.
+        </p>
+
+        <a class="button" href="#student">Meet the Students</a>
     </main>
 </body>
 </html>
